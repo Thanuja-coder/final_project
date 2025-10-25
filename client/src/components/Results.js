@@ -15,9 +15,9 @@ const Results = () => {
   }, []);
 
   const getRatingColor = (rating) => {
-    if (rating >= 80) return 'text-green-600 bg-green-100';
-    if (rating >= 60) return 'text-yellow-600 bg-yellow-100';
-    return 'text-red-600 bg-red-100';
+    if (rating >= 80) return 'text-white bg-gradient-to-r from-[#3E5C76] to-[#748CAB]';
+    if (rating >= 60) return 'text-[#0D1321] bg-gradient-to-r from-[#F0EBD8] to-[#748CAB]';
+    return 'text-white bg-gradient-to-r from-[#0D1321] to-[#1D2D44]';
   };
 
   const getRatingLabel = (rating) => {
@@ -32,7 +32,7 @@ const Results = () => {
     const lines = assessment.split('\n').filter(line => line.trim());
     const bullets = lines.map(line => {
       // Remove bullet points and numbers
-      return line.replace(/^[•\-\d+\.]\s*/, '').trim();
+      return line.replace(/^[•\-\d+.]\s*/, '').trim();
     });
     return bullets;
   };
@@ -41,51 +41,61 @@ const Results = () => {
     if (!results.detailedMetrics) return null;
     
     return (
-      <div className="grid md:grid-cols-2 gap-6 mb-8">
-        <div className="bg-white rounded-lg shadow-lg p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Performance Breakdown</h3>
-          <div className="space-y-3">
-            <div className="flex justify-between">
-              <span className="text-gray-600">Response Quality:</span>
-              <span className="font-semibold">{results.detailedMetrics.avgResponseScore}/10</span>
+      <div className="grid lg:grid-cols-2 gap-8 mb-12 animate-slideInUp">
+        <div className="bg-[#F0EBD8]/95 backdrop-blur-sm rounded-2xl shadow-2xl p-8 border border-[#0D1321]/20">
+          <div className="flex items-center mb-6">
+            <div className="w-12 h-12 bg-gradient-to-r from-[#0D1321] to-[#1D2D44] rounded-full flex items-center justify-center mr-4">
+              <span className="text-2xl">📈</span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-gray-600">Avg Confidence:</span>
-              <span className="font-semibold">{Math.round(results.detailedMetrics.avgConfidence * 100)}%</span>
+            <h3 className="text-2xl font-bold text-[#0D1321]">Performance Breakdown</h3>
+          </div>
+          <div className="space-y-4">
+            <div className="flex justify-between items-center p-4 bg-gradient-to-r from-[#F0EBD8]/50 to-[#748CAB]/50 rounded-xl">
+              <span className="text-[#0D1321] font-semibold">Response Quality:</span>
+              <span className="font-bold text-[#0D1321] text-lg">{results.detailedMetrics.avgResponseScore}/10</span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-gray-600">Response Length:</span>
-              <span className="font-semibold">{results.detailedMetrics.avgResponseLength} words</span>
+            <div className="flex justify-between items-center p-4 bg-gradient-to-r from-[#F0EBD8]/50 to-[#748CAB]/50 rounded-xl">
+              <span className="text-[#0D1321] font-semibold">Avg Confidence:</span>
+              <span className="font-bold text-[#0D1321] text-lg">{Math.round(results.detailedMetrics.avgConfidence * 100)}%</span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-gray-600">Technical Depth:</span>
-              <span className="font-semibold">{results.detailedMetrics.technicalDepthScore}%</span>
+            <div className="flex justify-between items-center p-4 bg-gradient-to-r from-[#F0EBD8]/50 to-[#748CAB]/50 rounded-xl">
+              <span className="text-[#0D1321] font-semibold">Response Length:</span>
+              <span className="font-bold text-[#0D1321] text-lg">{results.detailedMetrics.avgResponseLength} words</span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-gray-600">Consistency:</span>
-              <span className="font-semibold">{results.detailedMetrics.consistencyScore}%</span>
+            <div className="flex justify-between items-center p-4 bg-gradient-to-r from-[#F0EBD8]/50 to-[#748CAB]/50 rounded-xl">
+              <span className="text-[#0D1321] font-semibold">Technical Depth:</span>
+              <span className="font-bold text-[#0D1321] text-lg">{results.detailedMetrics.technicalDepthScore}%</span>
+            </div>
+            <div className="flex justify-between items-center p-4 bg-gradient-to-r from-[#F0EBD8]/50 to-[#748CAB]/50 rounded-xl">
+              <span className="text-[#0D1321] font-semibold">Consistency:</span>
+              <span className="font-bold text-[#0D1321] text-lg">{results.detailedMetrics.consistencyScore}%</span>
             </div>
           </div>
         </div>
         
-        <div className="bg-white rounded-lg shadow-lg p-6">
-          <h3 className="text-lg font-semibold text-gray-900 mb-4">Session Statistics</h3>
-          <div className="space-y-3">
-            <div className="flex justify-between">
-              <span className="text-gray-600">Duration:</span>
-              <span className="font-semibold">{Math.round(results.sessionData.duration / 60000)} min</span>
+        <div className="bg-[#F0EBD8]/95 backdrop-blur-sm rounded-2xl shadow-2xl p-8 border border-[#0D1321]/20">
+          <div className="flex items-center mb-6">
+            <div className="w-12 h-12 bg-gradient-to-r from-[#3E5C76] to-[#748CAB] rounded-full flex items-center justify-center mr-4">
+              <span className="text-2xl">⏱️</span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-gray-600">Questions:</span>
-              <span className="font-semibold">{results.sessionData.totalQuestions}</span>
+            <h3 className="text-2xl font-bold text-[#0D1321]">Session Statistics</h3>
+          </div>
+          <div className="space-y-4">
+            <div className="flex justify-between items-center p-4 bg-gradient-to-r from-[#F0EBD8]/50 to-[#748CAB]/50 rounded-xl">
+              <span className="text-[#0D1321] font-semibold">Duration:</span>
+              <span className="font-bold text-[#0D1321] text-lg">{Math.round(results.sessionData.duration / 60000)} min</span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-gray-600">Avg Response Score:</span>
-              <span className="font-semibold">{results.sessionData.avgResponseScore}/10</span>
+            <div className="flex justify-between items-center p-4 bg-gradient-to-r from-[#F0EBD8]/50 to-[#748CAB]/50 rounded-xl">
+              <span className="text-[#0D1321] font-semibold">Questions:</span>
+              <span className="font-bold text-[#0D1321] text-lg">{results.sessionData.totalQuestions}</span>
             </div>
-            <div className="flex justify-between">
-              <span className="text-gray-600">Avg Confidence:</span>
-              <span className="font-semibold">{Math.round(results.sessionData.avgConfidence * 100)}%</span>
+            <div className="flex justify-between items-center p-4 bg-gradient-to-r from-[#F0EBD8]/50 to-[#748CAB]/50 rounded-xl">
+              <span className="text-[#0D1321] font-semibold">Avg Response Score:</span>
+              <span className="font-bold text-[#0D1321] text-lg">{results.sessionData.avgResponseScore}/10</span>
+            </div>
+            <div className="flex justify-between items-center p-4 bg-gradient-to-r from-[#F0EBD8]/50 to-[#748CAB]/50 rounded-xl">
+              <span className="text-[#0D1321] font-semibold">Avg Confidence:</span>
+              <span className="font-bold text-[#0D1321] text-lg">{Math.round(results.sessionData.avgConfidence * 100)}%</span>
             </div>
           </div>
         </div>
@@ -95,20 +105,26 @@ const Results = () => {
 
   if (loading) {
     return (
-      <div className="flex justify-center items-center min-h-screen">
-        <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600"></div>
+      <div className="min-h-screen bg-gradient-to-br from-[#F0EBD8] via-[#748CAB] to-[#3E5C76] flex justify-center items-center">
+        <div className="text-center">
+          <div className="w-20 h-20 border-4 border-[#0D1321] border-t-transparent rounded-full animate-spin mx-auto mb-6"></div>
+          <p className="text-[#0D1321] font-semibold text-xl">Loading Results...</p>
+        </div>
       </div>
     );
   }
 
   if (!results) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 mb-4">No Results Found</h1>
+      <div className="min-h-screen bg-gradient-to-br from-[#F0EBD8] via-[#748CAB] to-[#3E5C76] flex items-center justify-center">
+        <div className="text-center bg-[#F0EBD8]/95 backdrop-blur-sm rounded-3xl p-12 shadow-2xl border border-[#0D1321]/20">
+          <div className="w-20 h-20 bg-gradient-to-r from-[#0D1321] to-[#1D2D44] rounded-full flex items-center justify-center mx-auto mb-6">
+            <span className="text-3xl">📊</span>
+          </div>
+          <h1 className="text-3xl font-bold gradient-text mb-6">No Results Found</h1>
           <button
             onClick={() => navigate('/')}
-            className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+            className="px-8 py-4 bg-gradient-to-r from-[#0D1321] to-[#1D2D44] text-white rounded-xl hover:from-[#1D2D44] hover:to-[#3E5C76] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 font-semibold text-lg"
           >
             Start New Interview
           </button>
@@ -120,40 +136,50 @@ const Results = () => {
   const assessmentBullets = parseAssessment(results.assessment);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4">
-      <div className="max-w-4xl mx-auto">
+    <div className="min-h-screen bg-gradient-to-br from-[#F0EBD8] via-[#748CAB] to-[#3E5C76] py-12 px-4 relative overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-5">
+        <div className="absolute top-20 left-20 w-40 h-40 bg-[#0D1321] rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 right-20 w-32 h-32 bg-[#1D2D44] rounded-full blur-2xl"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-60 h-60 bg-[#3E5C76] rounded-full blur-3xl"></div>
+      </div>
+
+      <div className="relative max-w-6xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-12">
-          <div className="mx-auto h-16 w-16 bg-gradient-to-r from-green-500 to-blue-600 rounded-full flex items-center justify-center mb-6">
-            <span className="text-2xl">📊</span>
+        <div className="text-center mb-16 animate-slideInUp">
+          <div className="bg-[#F0EBD8]/95 backdrop-blur-sm rounded-3xl p-10 shadow-2xl border border-[#0D1321]/20">
+            <div className="mx-auto h-24 w-24 bg-gradient-to-r from-[#3E5C76] to-[#748CAB] rounded-full flex items-center justify-center mb-8 shadow-lg transform hover:scale-110 transition-transform duration-300">
+              <span className="text-4xl">📊</span>
+            </div>
+            <h1 className="text-5xl font-bold gradient-text mb-6">
+              Interview Complete!
+            </h1>
+            <p className="text-[#0D1321]/80 font-semibold text-xl">
+              Here's your personalized performance assessment
+            </p>
           </div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">
-            Interview Complete!
-          </h1>
-          <p className="text-lg text-gray-600">
-            Here's your personalized performance assessment
-          </p>
         </div>
 
         {/* Overall Rating */}
-        <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
+        <div className="bg-[#F0EBD8]/95 backdrop-blur-sm rounded-2xl shadow-2xl p-10 mb-12 border border-[#0D1321]/20 animate-fadeIn">
           <div className="text-center">
-            <h2 className="text-2xl font-semibold text-gray-900 mb-4">Overall Performance</h2>
-            <div className="flex justify-center items-center space-x-6">
-              <div className={`px-6 py-3 rounded-full text-2xl font-bold ${getRatingColor(results.overallRating)}`}>
+            <h2 className="text-3xl font-bold text-[#0D1321] mb-8">Overall Performance</h2>
+            <div className="flex justify-center items-center space-x-8 mb-8">
+              <div className={`px-8 py-4 rounded-2xl text-4xl font-bold shadow-lg ${getRatingColor(results.overallRating)}`}>
                 {results.overallRating}%
               </div>
-              <div className="text-lg font-semibold text-gray-700">
+              <div className="text-2xl font-bold text-[#0D1321]">
                 {getRatingLabel(results.overallRating)}
               </div>
             </div>
             
             {/* Progress Bar */}
-            <div className="mt-6 w-full bg-gray-200 rounded-full h-4">
+            <div className="w-full bg-[#0D1321]/20 rounded-full h-6 shadow-inner">
               <div
-                className={`h-4 rounded-full transition-all duration-1000 ${
-                  results.overallRating >= 80 ? 'bg-green-500' :
-                  results.overallRating >= 60 ? 'bg-yellow-500' : 'bg-red-500'
+                className={`h-6 rounded-full transition-all duration-2000 shadow-lg ${
+                  results.overallRating >= 80 ? 'bg-gradient-to-r from-[#3E5C76] to-[#748CAB]' :
+                  results.overallRating >= 60 ? 'bg-gradient-to-r from-[#F0EBD8] to-[#748CAB]' : 
+                  'bg-gradient-to-r from-[#0D1321] to-[#1D2D44]'
                 }`}
                 style={{ width: `${results.overallRating}%` }}
               ></div>
@@ -165,42 +191,52 @@ const Results = () => {
         {getDetailedMetrics()}
 
         {/* Assessment */}
-        <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-6">Performance Assessment</h2>
+        <div className="bg-[#F0EBD8]/95 backdrop-blur-sm rounded-2xl shadow-2xl p-10 mb-12 border border-[#0D1321]/20 animate-slideInLeft">
+          <div className="flex items-center mb-8">
+            <div className="w-12 h-12 bg-gradient-to-r from-[#1D2D44] to-[#3E5C76] rounded-full flex items-center justify-center mr-4">
+              <span className="text-2xl">📝</span>
+            </div>
+            <h2 className="text-3xl font-bold text-[#0D1321]">Performance Assessment</h2>
+          </div>
           
           <div className="space-y-6">
             {assessmentBullets.map((bullet, index) => (
-              <div key={index} className="flex items-start space-x-3">
-                <div className="flex-shrink-0 w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center">
-                  <span className="text-blue-600 font-semibold text-sm">{index + 1}</span>
+              <div key={index} className="flex items-start space-x-4 animate-fadeIn" style={{animationDelay: `${index * 0.1}s`}}>
+                <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-r from-[#3E5C76] to-[#748CAB] rounded-full flex items-center justify-center shadow-lg">
+                  <span className="text-[#0D1321] font-bold text-sm">{index + 1}</span>
                 </div>
-                <p className="text-gray-700 leading-relaxed">{bullet}</p>
+                <p className="text-[#0D1321]/90 leading-relaxed font-medium text-lg">{bullet}</p>
               </div>
             ))}
           </div>
         </div>
 
         {/* Detailed Feedback */}
-        <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
-          <h2 className="text-2xl font-semibold text-gray-900 mb-6">Detailed Feedback</h2>
+        <div className="bg-[#F0EBD8]/95 backdrop-blur-sm rounded-2xl shadow-2xl p-10 mb-12 border border-[#0D1321]/20 animate-slideInRight">
+          <div className="flex items-center mb-8">
+            <div className="w-12 h-12 bg-gradient-to-r from-[#0D1321] to-[#1D2D44] rounded-full flex items-center justify-center mr-4">
+              <span className="text-2xl">💡</span>
+            </div>
+            <h2 className="text-3xl font-bold text-[#0D1321]">Detailed Feedback</h2>
+          </div>
           
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid lg:grid-cols-2 gap-8">
             {/* Strengths */}
             <div>
-              <h3 className="text-lg font-semibold text-green-700 mb-4 flex items-center">
-                <span className="mr-2">💪</span>
+              <h3 className="text-2xl font-bold text-[#3E5C76] mb-6 flex items-center">
+                <span className="mr-3 text-3xl">💪</span>
                 Strengths
               </h3>
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {results.strengths && results.strengths.length > 0 ? (
                   results.strengths.map((strength, index) => (
-                    <div key={index} className="p-3 bg-green-50 rounded-lg border-l-4 border-green-500">
-                      <p className="text-gray-700">{strength}</p>
+                    <div key={index} className="p-6 bg-gradient-to-r from-[#F0EBD8] to-[#748CAB] rounded-xl border border-[#3E5C76]/30 shadow-lg animate-fadeIn" style={{animationDelay: `${index * 0.1}s`}}>
+                      <p className="text-[#0D1321] font-semibold">{strength}</p>
                     </div>
                   ))
                 ) : (
-                  <div className="p-3 bg-green-50 rounded-lg border-l-4 border-green-500">
-                    <p className="text-gray-700">Shows interest in the role</p>
+                  <div className="p-6 bg-gradient-to-r from-[#F0EBD8] to-[#748CAB] rounded-xl border border-[#3E5C76]/30 shadow-lg">
+                    <p className="text-[#0D1321] font-semibold">Shows interest in the role</p>
                   </div>
                 )}
               </div>
@@ -208,20 +244,20 @@ const Results = () => {
 
             {/* Areas for Improvement */}
             <div>
-              <h3 className="text-lg font-semibold text-orange-700 mb-4 flex items-center">
-                <span className="mr-2">🎯</span>
+              <h3 className="text-2xl font-bold text-[#1D2D44] mb-6 flex items-center">
+                <span className="mr-3 text-3xl">🎯</span>
                 Areas for Improvement
               </h3>
-              <div className="space-y-3">
+              <div className="space-y-4">
                 {results.weaknesses && results.weaknesses.length > 0 ? (
                   results.weaknesses.map((weakness, index) => (
-                    <div key={index} className="p-3 bg-orange-50 rounded-lg border-l-4 border-orange-500">
-                      <p className="text-gray-700">{weakness}</p>
+                    <div key={index} className="p-6 bg-gradient-to-r from-[#F0EBD8]/80 to-[#748CAB]/80 rounded-xl border border-[#1D2D44]/30 shadow-lg animate-fadeIn" style={{animationDelay: `${index * 0.1}s`}}>
+                      <p className="text-[#0D1321] font-semibold">{weakness}</p>
                     </div>
                   ))
                 ) : (
-                  <div className="p-3 bg-orange-50 rounded-lg border-l-4 border-orange-500">
-                    <p className="text-gray-700">Continue practicing interview skills</p>
+                  <div className="p-6 bg-gradient-to-r from-[#F0EBD8]/80 to-[#748CAB]/80 rounded-xl border border-[#1D2D44]/30 shadow-lg">
+                    <p className="text-[#0D1321] font-semibold">Continue practicing interview skills</p>
                   </div>
                 )}
               </div>
@@ -230,24 +266,32 @@ const Results = () => {
         </div>
 
         {/* Action Buttons */}
-        <div className="text-center space-x-4">
-          <button
-            onClick={() => navigate('/role-selection')}
-            className="px-8 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-          >
-            Try Another Interview
-          </button>
-          
-          <button
-            onClick={() => {
-              localStorage.removeItem('interviewResults');
-              localStorage.removeItem('interviewData');
-              navigate('/');
-            }}
-            className="px-8 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors"
-          >
-            Start Fresh
-          </button>
+        <div className="text-center space-x-6 animate-fadeIn">
+          <div className="bg-[#F0EBD8]/95 backdrop-blur-sm rounded-3xl p-8 shadow-2xl border border-[#0D1321]/20">
+            <button
+              onClick={() => navigate('/role-selection')}
+              className="px-10 py-5 bg-gradient-to-r from-[#0D1321] to-[#1D2D44] text-white rounded-2xl hover:from-[#1D2D44] hover:to-[#3E5C76] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-2 font-bold text-lg mr-4 btn-press"
+            >
+              <div className="flex items-center space-x-3">
+                <span className="text-2xl">🔄</span>
+                <span>Try Another Interview</span>
+              </div>
+            </button>
+            
+            <button
+              onClick={() => {
+                localStorage.removeItem('interviewResults');
+                localStorage.removeItem('interviewData');
+                navigate('/');
+              }}
+              className="px-10 py-5 bg-gradient-to-r from-[#3E5C76] to-[#748CAB] text-white rounded-2xl hover:from-[#1D2D44] hover:to-[#3E5C76] transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-2 font-bold text-lg btn-press"
+            >
+              <div className="flex items-center space-x-3">
+                <span className="text-2xl">🏁</span>
+                <span>Start Fresh</span>
+              </div>
+            </button>
+          </div>
         </div>
       </div>
     </div>

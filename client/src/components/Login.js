@@ -45,81 +45,99 @@ const Login = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-md w-full space-y-8">
-        <div className="text-center">
-          <div className="mx-auto h-16 w-16 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
-            <span className="text-2xl">🎤</span>
-          </div>
-          <h2 className="mt-6 text-3xl font-extrabold text-gray-900">
-            Welcome Back
-          </h2>
-          <p className="mt-2 text-sm text-gray-600">
-            Sign in to continue your interview journey
-          </p>
-        </div>
-        
-        <form className="mt-8 space-y-6" onSubmit={handleSubmit}>
-          <div className="space-y-4">
-            <div>
-              <label htmlFor="username" className="block text-sm font-medium text-gray-700">
-                Username
-              </label>
-              <input
-                id="username"
-                name="username"
-                type="text"
-                required
-                className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                placeholder="Enter your username"
-                value={formData.username}
-                onChange={handleChange}
-              />
-            </div>
-            <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-                Password
-              </label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                required
-                className="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
-                placeholder="Enter your password"
-                value={formData.password}
-                onChange={handleChange}
-              />
-            </div>
-          </div>
+    <div className="min-h-screen bg-gradient-to-br from-[#F0EBD8] via-[#748CAB] to-[#3E5C76] flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      {/* Background Pattern */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-20 left-20 w-40 h-40 bg-[#0D1321] rounded-full blur-3xl"></div>
+        <div className="absolute bottom-20 right-20 w-32 h-32 bg-[#1D2D44] rounded-full blur-2xl"></div>
+        <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-60 h-60 bg-[#3E5C76] rounded-full blur-3xl"></div>
+      </div>
 
-          {error && (
-            <div className="text-red-600 text-sm text-center bg-red-50 p-3 rounded-md">{error}</div>
-          )}
-
-          <div>
-            <button
-              type="submit"
-              disabled={loading}
-              className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {loading ? 'Signing in...' : 'Sign In'}
-            </button>
-          </div>
-          
-          <div className="text-center">
-            <p className="text-sm text-gray-600">
-              New to our platform?{' '}
-              <button
-                type="button"
-                onClick={() => navigate('/register')}
-                className="font-medium text-blue-600 hover:text-blue-500"
-              >
-                Create an account
-              </button>
+      <div className="relative max-w-md w-full space-y-8 animate-slideInUp">
+        <div className="bg-[#F0EBD8]/95 backdrop-blur-sm rounded-3xl shadow-2xl p-10 border border-[#0D1321]/20">
+          <div className="text-center mb-8">
+            <div className="mx-auto h-20 w-20 bg-gradient-to-r from-[#0D1321] to-[#1D2D44] rounded-full flex items-center justify-center shadow-lg transform hover:scale-110 transition-transform duration-300">
+              <span className="text-3xl">🎤</span>
+            </div>
+            <h2 className="mt-6 text-4xl font-bold gradient-text">
+              Welcome Back
+            </h2>
+            <p className="mt-3 text-[#0D1321]/80 font-medium">
+              Sign in to continue your interview journey
             </p>
           </div>
-        </form>
+          
+          <form className="space-y-6" onSubmit={handleSubmit}>
+            <div className="space-y-5">
+              <div>
+                <label htmlFor="username" className="block text-sm font-semibold text-[#0D1321] mb-2">
+                  Username
+                </label>
+                <input
+                  id="username"
+                  name="username"
+                  type="text"
+                  required
+                  className="w-full px-4 py-3 border-2 border-[#0D1321]/20 rounded-xl focus:outline-none focus:ring-4 focus:ring-[#3E5C76]/30 focus:border-[#1D2D44] transition-all duration-300 bg-[#F0EBD8]/80 backdrop-blur-sm text-[#0D1321] font-medium placeholder-[#0D1321]/60"
+                  placeholder="Enter your username"
+                  value={formData.username}
+                  onChange={handleChange}
+                />
+              </div>
+              <div>
+                <label htmlFor="password" className="block text-sm font-semibold text-[#0D1321] mb-2">
+                  Password
+                </label>
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  required
+                  className="w-full px-4 py-3 border-2 border-[#0D1321]/20 rounded-xl focus:outline-none focus:ring-4 focus:ring-[#3E5C76]/30 focus:border-[#1D2D44] transition-all duration-300 bg-[#F0EBD8]/80 backdrop-blur-sm text-[#0D1321] font-medium placeholder-[#0D1321]/60"
+                  placeholder="Enter your password"
+                  value={formData.password}
+                  onChange={handleChange}
+                />
+              </div>
+            </div>
+
+            {error && (
+              <div className="text-red-700 text-sm text-center bg-gradient-to-r from-red-100 to-red-200 p-4 rounded-xl border border-red-300 shadow-md animate-fadeIn">
+                {error}
+              </div>
+            )}
+
+            <div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-4 px-6 bg-gradient-to-r from-[#0D1321] to-[#1D2D44] text-white rounded-xl hover:from-[#1D2D44] hover:to-[#3E5C76] focus:outline-none focus:ring-4 focus:ring-[#3E5C76]/30 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1 font-semibold text-lg btn-press"
+              >
+                {loading ? (
+                  <div className="flex items-center justify-center space-x-2">
+                    <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    <span>Signing in...</span>
+                  </div>
+                ) : (
+                  'Sign In'
+                )}
+              </button>
+            </div>
+            
+            <div className="text-center">
+              <p className="text-[#0D1321]/80 font-medium">
+                New to our platform?{' '}
+                <button
+                  type="button"
+                  onClick={() => navigate('/register')}
+                  className="font-bold text-[#1D2D44] hover:text-[#0D1321] transition-colors duration-300 underline decoration-2 underline-offset-4"
+                >
+                  Create an account
+                </button>
+              </p>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
   );
