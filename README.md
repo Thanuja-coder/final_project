@@ -150,9 +150,6 @@ A voice-and-text adaptive interview web app that provides personalized interview
 - `Interview.js`: Main interview interface with voice/text
 - `Results.js`: Performance assessment and feedback
 
-## License
-
-MIT License - feel free to use for hackathons and personal projects!
 
 
 
